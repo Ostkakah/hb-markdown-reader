@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown 阅读器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header id="topbar">
+  <button class="icon-btn" id="btnTree" title="文件树 (Ctrl+B)">☰</button>
+  <div id="crumb" class="crumb"><span class="muted">未打开文件</span></div>
+
+  <div class="tb-search">
+    <input id="q" type="search" placeholder="搜索目录内所有文档内容…  Ctrl+F" autocomplete="off" spellcheck="false">
+    <button class="icon-btn inline" id="btnClearSearch" title="清除">✕</button>
+  </div>
+
+  <div class="seg" id="modeSeg" role="tablist" aria-label="视图模式">
+    <button class="seg-btn on" id="modeRead" role="tab" aria-selected="true">阅读</button>
+    <button class="seg-btn" id="modeEdit" role="tab" aria-selected="false">编辑</button>
+  </div>
+
+  <div class="tb-actions">
+    <button class="icon-btn" id="btnBookmark" title="书签 (Ctrl+Shift+B)">🔖<span class="bm-badge" id="bmBadge" hidden>0</span></button>
+    <button class="icon-btn" id="btnOutline" title="大纲 (Ctrl+G)">📑</button>
+    <button class="icon-btn" id="btnTheme" title="切换深浅色 (Ctrl+D)">◐</button>
+    <button class="icon-btn" id="btnPrint" title="打印 / 导出 PDF (Ctrl+P)">⎙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 左：文件树 -->
+  <aside id="sidebar">
+    <div class="side-head">
+      <div class="side-row">
+        <button class="btn" id="btnOpenRoot" title="添加一个要阅读的目录">📂 目录</button>
+        <button class="btn" id="btnNewFile" title="在当前目录下新建 Markdown 文件 (Ctrl+N)">＋ 新建</button>
+      </div>
+      <select id="rootSelect" class="root-select" title="切换当前显示的目录"></select>
+      <input id="fileFilter" type="search" placeholder="按文件名过滤…" autocomplete="off" spellcheck="false">
+    </div>
+    <nav id="tree" class="tree"></nav>
+    <div class="side-foot">
+      <span id="rootInfo"></span>
+    </div>
+  </aside>
+
+  <!-- 中：工作区（左源码 / 右预览） -->
+  <main id="main">
+    <div id="empty" class="empty">
+      <div class="empty-card">
+        <h1>Markdown 阅读器</h1>
+        <p>左侧选择目录里的 <code>.md</code> 文件即可阅读；也可以直接把文件拖进这个窗口。</p>
+        <ul class="empty-tips">
+          <li><kbd>Ctrl</kbd>+<kbd>N</kbd> 新建文件</li>
+          <li><kbd>Ctrl</kbd>+<kbd>E</kbd> 分栏编辑</li>
+          <li><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存</li>
+          <li><kbd>Ctrl</kbd>+<kbd>F</kbd> 全文搜索</li>
+          <li><kbd>Ctrl</kbd>+<kbd>G</kbd> 大纲</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="workspace" class="workspace read" hidden>
+      <!-- 左：编写区 -->
+      <section id="srcPane" class="pane pane-src" hidden>
+        <div class="pane-bar">
+          <span class="pane-title">Markdown 源码</span>
+          <span class="dirty" id="dirtyBadge" hidden>● 未保存</span>
+          <span class="ro-badge" id="roBadge" hidden>只读</span>
+          <span class="spacer"></span>
+          <button class="pane-btn" id="btnSaveAs" title="另存为新文件">另存为</button>
+          <button class="pane-btn" id="btnSave" title="保存 (Ctrl+S)">保存</button>
+        </div>
+        <textarea id="src" spellcheck="false" placeholder="在这里编写 Markdown，右侧实时预览…"></textarea>
+      </section>
+
+      <!-- 右：预览区 -->
+      <section id="prevPane" class="pane pane-prev">
+        <article id="content" class="doc"></article>
+      </section>
+    </div>
+  </main>
+
+  <!-- 右：大纲 -->
+  <aside id="outline" class="outline">
+    <div class="outline-head">大纲</div>
+    <nav id="outlineNav" class="outline-nav"></nav>
+  </aside>
+  <!-- 大纲面板左边缘的收起把手；收起后停在右边缘，可以再点开 -->
+  <button id="outlineToggle" class="outline-toggle" title="收起大纲 (Ctrl+G)" aria-label="收起大纲">
+    <span class="chev">›</span>
+  </button>
+</div>
+
+<!-- 搜索结果浮层 -->
+<div id="searchPanel" class="search-panel" hidden>
+  <div class="sp-head">
+    <span id="spTitle">搜索结果</span>
+    <button class="icon-btn inline" id="spClose">✕</button>
+  </div>
+  <div id="spBody" class="sp-body"></div>
+</div>
+
+<!-- 书签面板 -->
+<div id="bmPanel" class="bm-panel" hidden>
+  <div class="bm-head">
+    <span id="bmTitle">书签</span>
+    <button class="icon-btn inline" id="bmClose" title="关闭">✕</button>
+  </div>
+  <div class="bm-actions">
+    <button class="btn" id="btnResume" title="回到最近一次标记的位置">▶ 继续上次阅读</button>
+    <button class="btn primary" id="btnAddBm" title="把当前阅读位置记为书签">＋ 标记当前位置</button>
+  </div>
+  <div id="bmList" class="bm-list"></div>
+</div>
+
+<!-- 通用弹窗（新建文件等） -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-title" id="modalTitle"></div>
+    <input id="modalInput" type="text" autocomplete="off" spellcheck="false">
+    <div class="modal-hint" id="modalHint"></div>
+    <div class="modal-err" id="modalErr" hidden></div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modalCancel">取消</button>
+      <button class="btn primary" id="modalOk">确定</button>
+    </div>
+  </div>
+</div>
+
+<div id="dropHint" class="drop-hint" hidden>松开以打开 Markdown 文件</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script>window.MD_TOKEN = "__MD_TOKEN__";</script>
+<script src="app.js"></script>
+</body>
+</html>

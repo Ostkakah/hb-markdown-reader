@@ -1,0 +1,20 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+dist*/
+out_*/
+*.exe
+builder-debug.yml
+
+# 本地运行时状态（根目录列表、最近打开、书签）
+.state.json
+
+# 离线打包用的工具链（NSIS / 7zip，需自行下载，见 README）
+tools/
+
+# 日志与临时文件
+*.log
+.DS_Store
+Thumbs.db

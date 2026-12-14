@@ -1,0 +1,58 @@
+{
+  "name": "md-reader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地 Markdown 阅读器 —— 目录树 + 全文搜索 + 阅读体验",
+  "main": "electron/main.js",
+  "author": "md-reader",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "electron .",
+    "icon": "python build/make_icon.py",
+    "dist": "electron-builder --win portable",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mdreader.app",
+    "productName": "MarkdownReader",
+    "copyright": "Copyright © md-reader",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "files": [
+      "electron/**/*",
+      "server.js",
+      "public/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "md-reader-${version}-portable.${ext}",
+      "signAndEditExecutable": false
+    },
+    "afterPack": "build/after-pack.js",
+    "portable": {
+      "artifactName": "md-reader-${version}-portable.${ext}"
+    },
+    "compression": "maximum",
+    "npmRebuild": false,
+    "removePackageScripts": true
+  }
+}
