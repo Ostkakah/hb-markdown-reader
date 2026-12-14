@@ -14,6 +14,24 @@
 
 ---
 
+## ⬇ 直接下载（Windows）
+
+**下载后双击即用，无需安装 Node 或任何运行时。**
+
+| 版本 | 下载 | 大小 | 说明 |
+|---|---|---|---|
+| **便携版**（推荐） | **[⬇ 下载 md-reader-1.0.0-portable.exe](https://github.com/Ostkakah/hb-markdown-reader/releases/download/v1.0.0/md-reader-1.0.0-portable.exe)** | 105 MB | **单个 exe 文件**，双击即用。首次运行把自己解压到 `%TEMP%`，用完自动清理；可随意拷贝、改名、放 U 盘 |
+| **安装版** | **[⬇ 下载 md-reader-1.0.0-setup.exe](https://github.com/Ostkakah/hb-markdown-reader/releases/download/v1.0.0/md-reader-1.0.0-setup.exe)** | 116 MB | 带安装向导，可选安装目录，自动创建开始菜单和桌面快捷方式，附卸载程序 |
+
+> **SmartScreen 提示？** 因为没有做数字签名，Windows 可能弹「Windows 已保护你的电脑」。
+> 点 **「更多信息」→「仍要运行」** 即可，这是未签名程序的通用提示，不是文件有问题。
+>
+> **想改中文名？** GitHub 附件名不支持中文，下载后直接把文件重命名为 `Markdown阅读器.exe` 就行。
+
+📦 [查看全部版本 Releases →](https://github.com/Ostkakah/hb-markdown-reader/releases)
+
+---
+
 ## 特点
 
 | | |
@@ -38,8 +56,8 @@ Releases 里提供两种形态，**都不需要装 Node、不需要装任何运�
 
 | 产物 | 大小 | 说明 |
 |---|---|---|
-| **`Markdown阅读器.exe`** | ~105 MB | **单文件便携版**：双击即用。首次运行会把自己解压到 `%TEMP%`，用完自动清理；整个文件可随意拷贝/改名 |
-| **`Markdown阅读器-安装版.exe`** | ~116 MB | **安装版**：可选择安装目录，自动创建开始菜单和桌面快捷方式，并带卸载程序 |
+| **`md-reader-1.0.0-portable.exe`** | 105 MB | **单文件便携版**：双击即用。首次运行会把自己解压到 `%TEMP%`，用完自动清理；整个文件可随意拷贝/改名 |
+| **`md-reader-1.0.0-setup.exe`** | 116 MB | **安装版**：可选择安装目录，自动创建开始菜单和桌面快捷方式，并带卸载程序 |
 
 > 两个版本功能完全一致。便携版适合「存 U 盘里到处跑」，安装版适合日常固定使用。
 

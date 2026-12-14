@@ -10,7 +10,8 @@
     "start": "node server.js",
     "dev": "electron .",
     "icon": "python build/make_icon.py",
-    "dist": "electron-builder --win portable",
+    "dist": "electron-builder --win portable nsis",
+    "release": "python scripts/release.py",
     "dist:dir": "electron-builder --win dir"
   },
   "engines": {
