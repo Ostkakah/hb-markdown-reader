@@ -41,6 +41,10 @@
         {
           "target": "portable",
           "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
         }
       ],
       "icon": "build/icon.ico",
@@ -50,6 +54,17 @@
     "afterPack": "build/after-pack.js",
     "portable": {
       "artifactName": "md-reader-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Markdown 阅读器",
+      "installerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Markdown 阅读器 ${version}",
+      "artifactName": "md-reader-${version}-setup.${ext}"
     },
     "compression": "maximum",
     "npmRebuild": false,
